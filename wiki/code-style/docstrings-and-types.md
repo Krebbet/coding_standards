@@ -65,6 +65,24 @@ df = pd.read_csv("data.csv", skiprows=2)
 df = pd.read_csv("data.csv")
 ```
 
+Comments are written for the next reader of the code:
+
+- Explain what the code can't show: a formula, a unit or frame of reference, a hardware fact, an ordering that matters.
+- Don't repeat what the code already says.
+- Leave out dates, people, review or experiment numbers, earlier versions and the discussion behind a choice. That
+  belongs in the commit message or the decision log.
+- When the code changes, change the comment with it, or delete it.
+
+```python
+# Good: a hardware fact the code can't show
+# The LiDAR needs two turns to settle after the head tilts.
+wait_for_scans(2)
+
+# Bad: history of the code
+# Changed from 1 to 2 after review, see experiment 214.
+wait_for_scans(2)
+```
+
 ## Script Preamble
 
 Scripts (not notebooks) should begin with a module-level docstring describing the script's purpose, expected inputs, and outputs:
